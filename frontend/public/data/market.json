@@ -1,0 +1,766 @@
+{
+ "meta": {
+  "source": "Kaggle: India Tech Jobs 2024-2026 | Salary & Skills",
+  "note": "Dataset appears to be synthetic or sample data; shown for demonstration."
+ },
+ "stats": {
+  "postings": 5000,
+  "skills": 109,
+  "cities": 16,
+  "remote_share_pct": 25.3,
+  "median_salary_lpa": 13.6,
+  "date_from": "2024-06-01",
+  "date_to": "2026-04-30"
+ },
+ "top_skills": [
+  {
+   "name": "Python",
+   "job_count": 1579,
+   "share_pct": 31.6
+  },
+  {
+   "name": "REST APIs",
+   "job_count": 998,
+   "share_pct": 20.0
+  },
+  {
+   "name": "AWS",
+   "job_count": 867,
+   "share_pct": 17.3
+  },
+  {
+   "name": "SQL",
+   "job_count": 847,
+   "share_pct": 16.9
+  },
+  {
+   "name": "Docker",
+   "job_count": 836,
+   "share_pct": 16.7
+  },
+  {
+   "name": "Java",
+   "job_count": 636,
+   "share_pct": 12.7
+  },
+  {
+   "name": "PostgreSQL",
+   "job_count": 455,
+   "share_pct": 9.1
+  },
+  {
+   "name": "React",
+   "job_count": 454,
+   "share_pct": 9.1
+  },
+  {
+   "name": "TypeScript",
+   "job_count": 440,
+   "share_pct": 8.8
+  },
+  {
+   "name": "Agile",
+   "job_count": 429,
+   "share_pct": 8.6
+  },
+  {
+   "name": "JavaScript",
+   "job_count": 419,
+   "share_pct": 8.4
+  },
+  {
+   "name": "MongoDB",
+   "job_count": 416,
+   "share_pct": 8.3
+  },
+  {
+   "name": "Node.js",
+   "job_count": 415,
+   "share_pct": 8.3
+  },
+  {
+   "name": "Power BI",
+   "job_count": 388,
+   "share_pct": 7.8
+  },
+  {
+   "name": "Excel",
+   "job_count": 387,
+   "share_pct": 7.7
+  }
+ ],
+ "skills_all": [
+  {
+   "name": "Python",
+   "job_count": 1579,
+   "share_pct": 31.6
+  },
+  {
+   "name": "REST APIs",
+   "job_count": 998,
+   "share_pct": 20.0
+  },
+  {
+   "name": "AWS",
+   "job_count": 867,
+   "share_pct": 17.3
+  },
+  {
+   "name": "SQL",
+   "job_count": 847,
+   "share_pct": 16.9
+  },
+  {
+   "name": "Docker",
+   "job_count": 836,
+   "share_pct": 16.7
+  },
+  {
+   "name": "Java",
+   "job_count": 636,
+   "share_pct": 12.7
+  },
+  {
+   "name": "PostgreSQL",
+   "job_count": 455,
+   "share_pct": 9.1
+  },
+  {
+   "name": "React",
+   "job_count": 454,
+   "share_pct": 9.1
+  },
+  {
+   "name": "TypeScript",
+   "job_count": 440,
+   "share_pct": 8.8
+  },
+  {
+   "name": "Agile",
+   "job_count": 429,
+   "share_pct": 8.6
+  },
+  {
+   "name": "JavaScript",
+   "job_count": 419,
+   "share_pct": 8.4
+  },
+  {
+   "name": "MongoDB",
+   "job_count": 416,
+   "share_pct": 8.3
+  },
+  {
+   "name": "Node.js",
+   "job_count": 415,
+   "share_pct": 8.3
+  },
+  {
+   "name": "Power BI",
+   "job_count": 388,
+   "share_pct": 7.8
+  },
+  {
+   "name": "Excel",
+   "job_count": 387,
+   "share_pct": 7.7
+  },
+  {
+   "name": "Kubernetes",
+   "job_count": 385,
+   "share_pct": 7.7
+  },
+  {
+   "name": "System Design",
+   "job_count": 359,
+   "share_pct": 7.2
+  },
+  {
+   "name": "JIRA",
+   "job_count": 346,
+   "share_pct": 6.9
+  },
+  {
+   "name": "Statistics",
+   "job_count": 343,
+   "share_pct": 6.9
+  },
+  {
+   "name": "TensorFlow",
+   "job_count": 325,
+   "share_pct": 6.5
+  },
+  {
+   "name": "Next.js",
+   "job_count": 304,
+   "share_pct": 6.1
+  },
+  {
+   "name": "FastAPI",
+   "job_count": 296,
+   "share_pct": 5.9
+  },
+  {
+   "name": "HTML/CSS",
+   "job_count": 288,
+   "share_pct": 5.8
+  },
+  {
+   "name": "Microservices",
+   "job_count": 274,
+   "share_pct": 5.5
+  },
+  {
+   "name": "Django",
+   "job_count": 264,
+   "share_pct": 5.3
+  },
+  {
+   "name": "Tableau",
+   "job_count": 258,
+   "share_pct": 5.2
+  },
+  {
+   "name": "NLP",
+   "job_count": 235,
+   "share_pct": 4.7
+  },
+  {
+   "name": "Figma",
+   "job_count": 221,
+   "share_pct": 4.4
+  },
+  {
+   "name": "Terraform",
+   "job_count": 209,
+   "share_pct": 4.2
+  },
+  {
+   "name": "Firebase",
+   "job_count": 203,
+   "share_pct": 4.1
+  },
+  {
+   "name": "User Research",
+   "job_count": 202,
+   "share_pct": 4.0
+  },
+  {
+   "name": "Linux",
+   "job_count": 202,
+   "share_pct": 4.0
+  },
+  {
+   "name": "PyTorch",
+   "job_count": 200,
+   "share_pct": 4.0
+  },
+  {
+   "name": "Deep Learning",
+   "job_count": 200,
+   "share_pct": 4.0
+  },
+  {
+   "name": "Scikit-learn",
+   "job_count": 191,
+   "share_pct": 3.8
+  },
+  {
+   "name": "Algorithms",
+   "job_count": 190,
+   "share_pct": 3.8
+  },
+  {
+   "name": "C++",
+   "job_count": 190,
+   "share_pct": 3.8
+  },
+  {
+   "name": "Git",
+   "job_count": 187,
+   "share_pct": 3.7
+  },
+  {
+   "name": "Data Structures",
+   "job_count": 184,
+   "share_pct": 3.7
+  },
+  {
+   "name": "Data Visualization",
+   "job_count": 178,
+   "share_pct": 3.6
+  },
+  {
+   "name": "Airflow",
+   "job_count": 171,
+   "share_pct": 3.4
+  },
+  {
+   "name": "Redux",
+   "job_count": 171,
+   "share_pct": 3.4
+  },
+  {
+   "name": "ETL",
+   "job_count": 170,
+   "share_pct": 3.4
+  },
+  {
+   "name": "Roadmapping",
+   "job_count": 170,
+   "share_pct": 3.4
+  },
+  {
+   "name": "CI/CD",
+   "job_count": 166,
+   "share_pct": 3.3
+  },
+  {
+   "name": "Redis",
+   "job_count": 159,
+   "share_pct": 3.2
+  },
+  {
+   "name": "Hibernate",
+   "job_count": 158,
+   "share_pct": 3.2
+  },
+  {
+   "name": "Azure",
+   "job_count": 158,
+   "share_pct": 3.2
+  },
+  {
+   "name": "Maven",
+   "job_count": 157,
+   "share_pct": 3.1
+  },
+  {
+   "name": "Spring Boot",
+   "job_count": 157,
+   "share_pct": 3.1
+  },
+  {
+   "name": "LLMs",
+   "job_count": 149,
+   "share_pct": 3.0
+  },
+  {
+   "name": "Requirements Gathering",
+   "job_count": 142,
+   "share_pct": 2.8
+  },
+  {
+   "name": "Android SDK",
+   "job_count": 131,
+   "share_pct": 2.6
+  },
+  {
+   "name": "Kotlin",
+   "job_count": 128,
+   "share_pct": 2.6
+  },
+  {
+   "name": "Jenkins",
+   "job_count": 124,
+   "share_pct": 2.5
+  },
+  {
+   "name": "Jetpack Compose",
+   "job_count": 122,
+   "share_pct": 2.4
+  },
+  {
+   "name": "Express.js",
+   "job_count": 120,
+   "share_pct": 2.4
+  },
+  {
+   "name": "Tailwind CSS",
+   "job_count": 120,
+   "share_pct": 2.4
+  },
+  {
+   "name": "Manual Testing",
+   "job_count": 114,
+   "share_pct": 2.3
+  },
+  {
+   "name": "API Testing",
+   "job_count": 108,
+   "share_pct": 2.2
+  },
+  {
+   "name": "dbt",
+   "job_count": 108,
+   "share_pct": 2.2
+  },
+  {
+   "name": "Postman",
+   "job_count": 107,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Spark",
+   "job_count": 106,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Ansible",
+   "job_count": 106,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Selenium",
+   "job_count": 104,
+   "share_pct": 2.1
+  },
+  {
+   "name": "A/B Testing",
+   "job_count": 104,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Kafka",
+   "job_count": 103,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Product Strategy",
+   "job_count": 103,
+   "share_pct": 2.1
+  },
+  {
+   "name": "Team Leadership",
+   "job_count": 102,
+   "share_pct": 2.0
+  },
+  {
+   "name": "Vector DBs",
+   "job_count": 98,
+   "share_pct": 2.0
+  },
+  {
+   "name": "Wireframing",
+   "job_count": 97,
+   "share_pct": 1.9
+  },
+  {
+   "name": "Code Review",
+   "job_count": 96,
+   "share_pct": 1.9
+  },
+  {
+   "name": "Machine Learning",
+   "job_count": 96,
+   "share_pct": 1.9
+  },
+  {
+   "name": "GCP",
+   "job_count": 93,
+   "share_pct": 1.9
+  },
+  {
+   "name": "OpenAI API",
+   "job_count": 93,
+   "share_pct": 1.9
+  },
+  {
+   "name": "Adobe XD",
+   "job_count": 92,
+   "share_pct": 1.8
+  },
+  {
+   "name": "Prototyping",
+   "job_count": 92,
+   "share_pct": 1.8
+  },
+  {
+   "name": "MLOps",
+   "job_count": 92,
+   "share_pct": 1.8
+  },
+  {
+   "name": "Pandas",
+   "job_count": 92,
+   "share_pct": 1.8
+  },
+  {
+   "name": "Prompt Engineering",
+   "job_count": 88,
+   "share_pct": 1.8
+  },
+  {
+   "name": "CSS",
+   "job_count": 86,
+   "share_pct": 1.7
+  },
+  {
+   "name": "Network Security",
+   "job_count": 82,
+   "share_pct": 1.6
+  },
+  {
+   "name": "RAG",
+   "job_count": 82,
+   "share_pct": 1.6
+  },
+  {
+   "name": "Ethical Hacking",
+   "job_count": 81,
+   "share_pct": 1.6
+  },
+  {
+   "name": "Swift",
+   "job_count": 81,
+   "share_pct": 1.6
+  },
+  {
+   "name": "LangChain",
+   "job_count": 80,
+   "share_pct": 1.6
+  },
+  {
+   "name": "Xcode",
+   "job_count": 80,
+   "share_pct": 1.6
+  },
+  {
+   "name": "Penetration Testing",
+   "job_count": 78,
+   "share_pct": 1.6
+  },
+  {
+   "name": "SwiftUI",
+   "job_count": 78,
+   "share_pct": 1.6
+  },
+  {
+   "name": "DAX",
+   "job_count": 75,
+   "share_pct": 1.5
+  },
+  {
+   "name": "Core Data",
+   "job_count": 75,
+   "share_pct": 1.5
+  },
+  {
+   "name": "SIEM",
+   "job_count": 73,
+   "share_pct": 1.5
+  },
+  {
+   "name": "Data Modeling",
+   "job_count": 72,
+   "share_pct": 1.4
+  },
+  {
+   "name": "MLflow",
+   "job_count": 69,
+   "share_pct": 1.4
+  },
+  {
+   "name": "Hiring",
+   "job_count": 65,
+   "share_pct": 1.3
+  },
+  {
+   "name": "OKRs",
+   "job_count": 64,
+   "share_pct": 1.3
+  },
+  {
+   "name": "People Management",
+   "job_count": 61,
+   "share_pct": 1.2
+  },
+  {
+   "name": "HuggingFace",
+   "job_count": 57,
+   "share_pct": 1.1
+  },
+  {
+   "name": "Transformers",
+   "job_count": 56,
+   "share_pct": 1.1
+  },
+  {
+   "name": "YOLO",
+   "job_count": 55,
+   "share_pct": 1.1
+  },
+  {
+   "name": "OpenCV",
+   "job_count": 52,
+   "share_pct": 1.0
+  },
+  {
+   "name": "BERT",
+   "job_count": 50,
+   "share_pct": 1.0
+  },
+  {
+   "name": "Publications",
+   "job_count": 47,
+   "share_pct": 0.9
+  },
+  {
+   "name": "SpaCy",
+   "job_count": 47,
+   "share_pct": 0.9
+  },
+  {
+   "name": "Solidity",
+   "job_count": 46,
+   "share_pct": 0.9
+  },
+  {
+   "name": "Web3.js",
+   "job_count": 43,
+   "share_pct": 0.9
+  },
+  {
+   "name": "Smart Contracts",
+   "job_count": 42,
+   "share_pct": 0.8
+  },
+  {
+   "name": "R",
+   "job_count": 41,
+   "share_pct": 0.8
+  },
+  {
+   "name": "Ethereum",
+   "job_count": 40,
+   "share_pct": 0.8
+  }
+ ],
+ "work_mode": [
+  {
+   "name": "On-Site",
+   "job_count": 2005
+  },
+  {
+   "name": "Hybrid",
+   "job_count": 1728
+  },
+  {
+   "name": "Remote",
+   "job_count": 1267
+  }
+ ],
+ "cities": [
+  {
+   "name": "Mumbai",
+   "job_count": 372,
+   "median_salary_lpa": 14.9
+  },
+  {
+   "name": "Pune",
+   "job_count": 371,
+   "median_salary_lpa": 12.8
+  },
+  {
+   "name": "Hyderabad",
+   "job_count": 359,
+   "median_salary_lpa": 14.7
+  },
+  {
+   "name": "Bangalore",
+   "job_count": 344,
+   "median_salary_lpa": 13.8
+  },
+  {
+   "name": "Chennai",
+   "job_count": 322,
+   "median_salary_lpa": 14.4
+  },
+  {
+   "name": "Delhi",
+   "job_count": 318,
+   "median_salary_lpa": 12.2
+  },
+  {
+   "name": "Indore",
+   "job_count": 103,
+   "median_salary_lpa": 15.3
+  },
+  {
+   "name": "Bhubaneswar",
+   "job_count": 101,
+   "median_salary_lpa": 16.3
+  },
+  {
+   "name": "Lucknow",
+   "job_count": 98,
+   "median_salary_lpa": 13.4
+  },
+  {
+   "name": "Jaipur",
+   "job_count": 98,
+   "median_salary_lpa": 14.8
+  }
+ ],
+ "experience": [
+  {
+   "name": "Fresher (0-1 yr)",
+   "job_count": 1022,
+   "median_salary_lpa": 5.5
+  },
+  {
+   "name": "Junior (1-3 yrs)",
+   "job_count": 1256,
+   "median_salary_lpa": 10.3
+  },
+  {
+   "name": "Mid (3-6 yrs)",
+   "job_count": 1378,
+   "median_salary_lpa": 19.4
+  },
+  {
+   "name": "Senior (6-10 yrs)",
+   "job_count": 831,
+   "median_salary_lpa": 36.2
+  },
+  {
+   "name": "Lead (10+ yrs)",
+   "job_count": 513,
+   "median_salary_lpa": 58.1
+  }
+ ],
+ "industries": [
+  {
+   "name": "Information Technology",
+   "job_count": 1545
+  },
+  {
+   "name": "FinTech",
+   "job_count": 543
+  },
+  {
+   "name": "E-Commerce",
+   "job_count": 511
+  },
+  {
+   "name": "Banking & Finance",
+   "job_count": 404
+  },
+  {
+   "name": "EdTech",
+   "job_count": 401
+  },
+  {
+   "name": "HealthTech",
+   "job_count": 326
+  },
+  {
+   "name": "Consulting",
+   "job_count": 261
+  },
+  {
+   "name": "Manufacturing",
+   "job_count": 254
+  }
+ ]
+}
