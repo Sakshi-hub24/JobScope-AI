@@ -1,31 +1,43 @@
 import { useEffect, useState } from "react";
+import { getApiUrl } from "../api/client";
+import useCountry from "./useCountry";
 
-const cache = {};
-
-// Loads /data/<name>.json once and remembers it.
-// Later you can point this at your FastAPI backend instead.
 export default function useJson(name) {
-  const [state, setState] = useState({ data: cache[name] || null, error: false });
+  const { country, setDefaultCountry } = useCountry();
+  const requestKey = `${name}:${country || "default"}`;
+  const [result, setResult] = useState({ key: null, data: null, error: false });
 
   useEffect(() => {
-    if (cache[name]) return;
-    let cancelled = false;
-    fetch(`/data/${name}.json`)
+    const controller = new AbortController();
+
+    fetch(getApiUrl(name, country), { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error("bad response");
         return r.json();
       })
       .then((data) => {
-        cache[name] = data;
-        if (!cancelled) setState({ data, error: false });
+        if (!country) {
+          setDefaultCountry(data.country);
+        }
+        setResult({ key: requestKey, data, error: false });
       })
-      .catch(() => {
-        if (!cancelled) setState({ data: null, error: true });
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setResult((previous) => ({
+            key: requestKey,
+            data: previous.data,
+            error: true,
+          }));
+        }
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
-  }, [name]);
+  }, [country, name, requestKey, setDefaultCountry]);
 
-  return state;
+  return {
+    data: result.data,
+    error: result.key === requestKey && result.error,
+    loading: result.key !== requestKey,
+  };
 }

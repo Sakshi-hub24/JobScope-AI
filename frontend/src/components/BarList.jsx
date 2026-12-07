@@ -1,4 +1,5 @@
-export default function BarList({ items, valueKey = "job_count", suffix = "" }) {
+// Horizontal bars. The first (largest) bar is coral, the rest are yellow.
+export default function BarList({ items, valueKey = "job_count", format = (v) => v }) {
   const max = Math.max(...items.map((i) => i[valueKey]), 1);
   return (
     <div>
@@ -11,7 +12,7 @@ export default function BarList({ items, valueKey = "job_count", suffix = "" }) 
               style={{ width: `${(it[valueKey] / max) * 100}%` }}
             />
           </span>
-          <span className="bar-value">{it[valueKey]}{suffix}</span>
+          <span className="bar-value">{format(it[valueKey])}</span>
         </div>
       ))}
     </div>

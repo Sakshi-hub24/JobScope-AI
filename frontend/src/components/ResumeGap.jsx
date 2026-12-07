@@ -26,13 +26,17 @@ export default function ResumeGap({ skills }) {
 
   return (
     <div className="stack">
+      <label className="sr-only" htmlFor="resume-text">Resume text</label>
       <textarea
+        id="resume-text"
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Paste your resume text here..."
       />
-      <button className="link-btn" onClick={() => setText(SAMPLE)}>Try a sample resume</button>
-      <button className="btn-primary" onClick={analyze} disabled={!text.trim()}>
+      <button type="button" className="link-btn" onClick={() => setText(SAMPLE)}>
+        Try a sample resume
+      </button>
+      <button type="button" className="btn-primary" onClick={analyze} disabled={!text.trim()}>
         Analyze my resume
       </button>
       {result && (

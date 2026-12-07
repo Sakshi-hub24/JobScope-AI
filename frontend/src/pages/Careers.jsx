@@ -3,10 +3,13 @@ import useJson from "../hooks/useJson";
 import DataState from "../components/DataState";
 import PageHeader from "../components/PageHeader";
 import Panel from "../components/Panel";
+import DataSources from "../components/DataSources";
+import CountryNotice from "../components/CountryNotice";
+import useCountry from "../hooks/useCountry";
 
 const CLUSTER_COLORS = ["#F2694B", "#F5C451", "#7FD1AE", "#B7A9F0", "#8CB8E8"];
 
-function Matcher({ data }) {
+function Matcher({ data, country }) {
   const [picked, setPicked] = useState(new Set());
 
   const toggle = (name) => {
@@ -21,7 +24,10 @@ function Matcher({ data }) {
       .map((r) => {
         const have = r.core_skills.filter((s) => picked.has(s));
         const missing = r.core_skills.filter((s) => !picked.has(s));
-        return { ...r, missing, pct: Math.round((have.length / r.core_skills.length) * 100) };
+        const pct = r.core_skills.length
+          ? Math.round((have.length / r.core_skills.length) * 100)
+          : 0;
+        return { ...r, missing, pct };
       })
       .sort((a, b) => b.pct - a.pct || b.job_count - a.job_count)
       .slice(0, 6);
@@ -65,9 +71,13 @@ function Matcher({ data }) {
                 <span className={"bar-fill" + (r.pct === 100 ? " top" : "")} style={{ width: `${r.pct}%` }} />
               </span>
               <p className="small">
-                {r.missing.length === 0
+                {r.job_count < 8
+                  ? `Not enough postings in ${country}.`
+                  : r.missing.length === 0
                   ? "You have all the core skills."
-                  : `${r.missing.length} skill${r.missing.length > 1 ? "s" : ""} away. Typical pay ${r.median_salary_lpa} LPA.`}
+                  : r.median_salary_lpa == null
+                    ? `${r.missing.length} skill${r.missing.length > 1 ? "s" : ""} away. Salary data is not available.`
+                    : `${r.missing.length} skill${r.missing.length > 1 ? "s" : ""} away. Typical pay ${r.median_salary_lpa} LPA.`}
               </p>
               <div className="chips">
                 {r.missing.map((s) => (
@@ -82,7 +92,7 @@ function Matcher({ data }) {
   );
 }
 
-function RoleMap({ roles }) {
+function RoleMap({ roles, country }) {
   const [active, setActive] = useState(roles[0]);
   const W = 560;
   const H = 380;
@@ -114,7 +124,14 @@ function RoleMap({ roles }) {
         <div className="map-read">
           <div className="label">Selected role</div>
           <h3>{active.name}</h3>
-          <p className="small">Typical pay {active.median_salary_lpa} LPA. {active.job_count} postings.</p>
+          <p className="small">
+            {active.job_count < 8
+              ? `Not enough postings in ${country}.`
+              : active.median_salary_lpa == null
+              ? "Salary data is not available."
+              : `Typical pay ${active.median_salary_lpa} LPA.`}{" "}
+            {active.job_count} postings.
+          </p>
           <div className="label" style={{ margin: "12px 0 8px" }}>Most common skills</div>
           <div className="chips">
             {active.top_skills.map((s) => (
@@ -133,23 +150,45 @@ function RoleMap({ roles }) {
 
 export default function Careers() {
   const state = useJson("careers");
+  const { country } = useCountry();
+  const selectedCountry = country || state.data?.country || "";
 
   return (
     <>
       <PageHeader eyebrow="Careers">
         Where your skills can <span className="hl">take</span> you
       </PageHeader>
+      {state.data && (
+        <CountryNotice
+          country={country}
+          dataCountry={state.data.country}
+          note={state.data.note}
+        />
+      )}
       <DataState {...state}>
         {(d) => (
           <>
-            <Matcher data={d} />
+            <Matcher
+              key={`${d.source}-${d.fetched_at}-${d.country}`}
+              data={d}
+              country={selectedCountry}
+            />
             <div className="gap-top">
-              <RoleMap roles={d.roles} />
+              {d.roles.length
+                ? <RoleMap
+                    key={`${d.source}-${d.fetched_at}-${d.country}`}
+                    roles={d.roles}
+                    country={selectedCountry}
+                  />
+                : <Panel title="Role similarity map"><p className="muted">Role data is not available for this source.</p></Panel>}
             </div>
-            <p className="muted small">
-              Core skills are the ones that appear in at least a quarter of a role's postings. Computed from
-              a dataset that appears to be synthetic or sample data.
-            </p>
+            <p className="muted small">Core skills appear in at least a quarter of a role's postings.</p>
+            <DataSources
+              source={d.source}
+              fetchedAt={d.fetched_at}
+              fallback={d.fallback}
+              country={d.country}
+            />
           </>
         )}
       </DataState>

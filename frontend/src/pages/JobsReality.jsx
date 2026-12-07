@@ -4,21 +4,36 @@ import DataState from "../components/DataState";
 import PageHeader from "../components/PageHeader";
 import Panel from "../components/Panel";
 import BarList from "../components/BarList";
+import DataSources from "../components/DataSources";
 
-const lpa = (v) => `${v} L`;
+const lpa = (v) => (v == null ? "—" : `${v} L`);
 const MAX_LPA = 80;
 
-function Estimator({ est }) {
-  const [title, setTitle] = useState(est.titles[0]);
-  const [level, setLevel] = useState(est.levels[1]);
+function Estimator({ est, country, activeSource, estimatorSource }) {
+  const [title, setTitle] = useState(est.titles[0] || "");
+  const [level, setLevel] = useState(est.levels[1] || est.levels[0] || "");
+  const sourceNote =
+    estimatorSource === activeSource
+      ? "Salary estimates use the Kaggle dataset."
+      : `Salary estimates use the Kaggle dataset; other statistics use ${activeSource === "yubhub" ? "YubHub" : "the active source"}.`;
 
   const cell = est.table[`${title}|${level}`];
   const enough = cell && cell.count >= 8;
   const r = enough ? cell : est.level_fallback[level];
+  if (!r) {
+    return (
+      <Panel title="What could this role pay?" note="Kaggle dataset">
+        <p className="muted">
+          Salary data is not available in the Kaggle dataset for {country}.
+        </p>
+        <p className="muted small">{sourceNote}</p>
+      </Panel>
+    );
+  }
   const pos = (v) => `${Math.min((v / MAX_LPA) * 100, 100)}%`;
 
   return (
-    <Panel title="What could this role pay?" note="salary estimator">
+    <Panel title="What could this role pay?" note="Kaggle dataset">
       <div className="est">
         <div className="stack">
           <div className="field">
@@ -58,6 +73,7 @@ function Estimator({ est }) {
               ? `Based on ${cell.count} postings for this role and level.`
               : "Too few postings for this exact role, so this shows all roles at this level."}
           </p>
+          <p className="muted small">{sourceNote}</p>
         </div>
       </div>
     </Panel>
@@ -75,10 +91,19 @@ export default function JobsReality() {
 
       <DataState {...state}>
         {(d) => {
-          const positive = d.skill_premium.filter((s) => s.premium_pct > 0);
           return (
             <>
-              <Estimator est={d.estimator} />
+              <p className="muted small">
+                Salary medians and estimates use Kaggle data for{" "}
+                {d.country === "all" ? "all countries" : d.country}.
+              </p>
+              <Estimator
+                key={`${d.source}-${d.fetched_at}-${d.country}`}
+                est={d.estimator}
+                country={d.country}
+                activeSource={d.source}
+                estimatorSource={d.estimator_source}
+              />
 
               <div className="grid-3 gap-top">
                 <Panel title="Pay by experience" note="median, LPA">
@@ -92,44 +117,12 @@ export default function JobsReality() {
                 </Panel>
               </div>
 
-              <div className="grid-main">
-                <Panel title="Can freshers get in?" note="postings for 0-1 year">
-                  <p className="lead">
-                    <b>{d.fresher.share_pct}%</b> of postings are for freshers, with a typical pay of{" "}
-                    <b>{d.fresher.median_salary_lpa} LPA</b>.
-                  </p>
-                  <div className="label" style={{ margin: "14px 0 10px" }}>Roles with the most fresher postings</div>
-                  <BarList items={d.fresher.roles} valueKey="fresher_pct" format={(v) => `${v}%`} />
-                  <div className="label" style={{ margin: "14px 0 8px" }}>Skills fresher postings ask for</div>
-                  <div className="chips">
-                    {d.fresher.skills.map((s) => (
-                      <span key={s.name} className="tag">{s.name}</span>
-                    ))}
-                  </div>
-                </Panel>
-                <Panel title="Does education change pay?" note="median, LPA">
-                  <BarList items={d.education} valueKey="median_salary_lpa" format={lpa} />
-                </Panel>
-              </div>
-
-              <div className="grid-2">
-                <Panel title="Do skills change your pay?" note="vs same role and level">
-                  <BarList items={positive} valueKey="premium_pct" format={(v) => `+${v}%`} />
-                  <p className="muted small">
-                    Compared with other postings of the same role and experience level. The gaps are
-                    small in this dataset, so role and experience matter far more than any one skill.
-                  </p>
-                </Panel>
-                <Panel title="Where is the competition?" note="applicants per opening">
-                  <BarList items={d.competition.by_role} valueKey="ratio" />
-                  <p className="muted small">
-                    Dataset-provided applicant and opening counts. Company types look similar:{" "}
-                    {d.competition.by_company_type.map((c) => `${c.name} ${c.ratio}`).join(", ")}.
-                  </p>
-                </Panel>
-              </div>
-
-              <p className="muted small">{d.meta.note}</p>
+              <DataSources
+                source={d.source}
+                fetchedAt={d.fetched_at}
+                fallback={d.fallback}
+                country={d.country}
+              />
             </>
           );
         }}

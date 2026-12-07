@@ -1,26 +1,27 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 
 const links = [
   { to: "/", label: "Market" },
   { to: "/jobs-reality", label: "Jobs Reality" },
   { to: "/careers", label: "Careers" },
-  { to: "/roadmap", label: "Roadmap" },
 ];
 
 export default function Navbar() {
+  const location = useLocation();
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="brand">
+        <Link to={{ pathname: "/", search: location.search }} className="brand">
           <Logo />
-          JobScope AI
+          JobScope
         </Link>
         <nav className="nav-links" aria-label="Main">
           {links.map((l) => (
             <NavLink
               key={l.to}
-              to={l.to}
+              to={{ pathname: l.to, search: location.search }}
               end={l.to === "/"}
               className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
             >
