@@ -78,6 +78,13 @@ web_modules/
 .env.test.local
 .env.production.local
 .env.local
+backend/.env
+venv/
+backend/venv/
+__pycache__/
+backend/**/__pycache__/
+*.py[cod]
+backend/data/raw/yubhub_*.json
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
